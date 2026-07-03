@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal de Servicio - UCSP</title>
+    <link rel="icon" href="https://cloudapps.ucsp.edu.pe/site/portalsanpablo/favicon.ico" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            box-sizing: border-box;
+            position: relative;
+        }
+        .tarjeta-portal {
+            display: flex;
+            width: 82%;
+            max-width: 1050px;
+            height: 610px;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .lado-imagen {
+            width: 50%;
+            background-image: url('unifoto.jpg'); /* Tu imagen local del campus */
+            background-size: cover;
+            background-position: center;
+        }
+        .lado-azul {
+            width: 50%;
+            background-color: #004b8d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .contenido-login {
+            max-width: 390px;
+        }
+        .logo-ucsp {
+            width: 170px;
+            margin-bottom: 20px;
+        }
+        .titulo-portal {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .sub-portal {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin: 5px 0 25px 0;
+        }
+        .texto-descripcion {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        .btn-ingresar {
+            background-color: #2596be;
+            color: white;
+            border: none;
+            padding: 10px 42px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+        }
+        .texto-footer {
+            font-size: 0.74rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+        .fila-iconos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .icono-burbuja {
+            background: #2596BE;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .badge-sga {
+            background: #2596BE;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+ 
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-portal">
+        <div class="lado-imagen"></div>
+        <div class="lado-azul">
+            <div class="contenido-login">
+                <img src="logo.png" alt="Logo UCSP" class="logo-ucsp">
+                <h2 class="titulo-portal">PORTAL DE SERVICIOS</h2>
+                <h3 class="sub-portal">PREGRADO</h3>
+                <p class="texto-descripcion">
+                    Puedes ingresar al <strong>Portal de Servicios</strong> presionando en el botón ingresar.
+                </p>
+                <button class="btn-ingresar">Ingresar</button>
+                <p class="texto-footer">
+                    Para visualizar el listado completo de aplicaciones ingresa al Portal de Servicios. Puedes acceder a la <strong>Tienda Online</strong>, solicitar un ticket en la <strong>Mesa de ayuda</strong> o acceder al <strong>Aula virtual</strong> presionando uno de los siguientes iconos:
+                </p>
+                <div class="fila-iconos">
+                    <span class="material-icons icono-burbuja">shopping_cart</span>
+                    <span class="material-icons icono-burbuja">laptop_chromebook</span>
+                    <span class="material-icons icono-burbuja">forum</span>
+                    <span class="material-icons icono-burbuja">assignment_ind</span>
+                    <span class="material-icons icono-burbuja">school</span>
+                    
+                    <a href="email.html" style="text-decoration: none;">
+                        <div class="badge-sga">SGA</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright-texto">
+        Universidad Católica San Pablo ©2026
+    </div>
+
+  
+
+</body>
+</html>

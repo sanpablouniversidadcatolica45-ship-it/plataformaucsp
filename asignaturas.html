@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignaturas Matriculadas - UCSP</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 20px;
+            background-color: #fff;
+        }
+
+        /* --- Encabezado Principal --- */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+        }
+
+        .logo-section {
+            width: 25%;
+        }
+
+        .logo-section img {
+            height: 55px;
+            display: block;
+        }
+
+        .title-section {
+            width: 50%;
+            text-align: center;
+        }
+
+        .title-section h1 {
+            font-size: 13px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .title-section h2 {
+            font-size: 12px;
+            font-weight: bold;
+            margin: 3px 0 0 0;
+            letter-spacing: 0.5px;
+        }
+
+        .info-right-section {
+            width: 25%;
+            text-align: right;
+            font-size: 10px;
+            line-height: 1.3;
+        }
+
+        /* --- Bloque de Datos Generales --- */
+        .student-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .student-info-table td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .label {
+            font-weight: bold;
+            width: 12%;
+        }
+
+        .value {
+            width: 38%;
+        }
+
+        .label-right {
+            font-weight: bold;
+            width: 12%;
+            text-align: left;
+        }
+
+        .value-right {
+            width: 38%;
+        }
+
+        /* --- Tabla de Cursos / Asignaturas --- */
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .courses-table th {
+            font-weight: bold;
+            border-bottom: 1px solid #000;
+            padding-bottom: 4px;
+            font-size: 11px;
+        }
+
+        .courses-table td {
+            padding: 5px 0;
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        /* Alineaciones y anchos específicos de columnas */
+        .col-nivel { width: 5%; }
+        .col-asig { width: 8%; }
+        .col-nombre { width: 32%; }
+        .col-docente { width: 33%; }
+        .col-cred { width: 5%; text-align: center; }
+        .col-nota { width: 7%; text-align: right; padding-right: 15px; }
+        .col-aula { width: 10%; text-align: left; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="logo-section">
+            <img src="logocolor.jpg" alt="Universidad Católica San Pablo">
+        </div>
+        <div class="title-section">
+            <h1>UNIVERSIDAD CATOLICA SAN PABLO</h1>
+            <h2>ASIGNATURAS MATRICULADAS</h2>
+        </div>
+        <div class="info-right-section">
+            <div>76203309</div>
+            <div></div>
+            <div>Pág. 1 de 1</div>
+        </div>
+    </div>
+
+    <table class="student-info-table">
+        <tr>
+            <td class="label">Identificación</td>
+            <td class="value">76203309</td>
+            <td class="label-right">Periodo</td>
+            <td class="value-right">20261</td>
+        </tr>
+        <tr>
+            <td class="label">Estudiante</td>
+            <td class="value">PUMA PFOCCO LUCIEL SHAYLOR</td>
+            <td class="label-right"></td>
+            <td class="value-right"></td>
+        </tr>
+        <tr>
+            <td class="label">Programa</td>
+            <td class="value">10 &nbsp;&nbsp;&nbsp;&nbsp; CIENCIA DE LA COMPUTACIÓN</td>
+            <td class="label-right"></td>
+            <td class="value-right"></td>
+        </tr>
+        <tr>
+            <td class="label">Pensum</td>
+            <td class="value">301</td>
+            <td class="label-right">Fecha de</td>
+            <td class="value-right">23-FEB-26</td>
+        </tr>
+    </table>
+
+    <table class="courses-table">
+        <thead>
+            <tr>
+                <th class="col-nivel">Nivel</th>
+                <th class="col-asig">Asignatura</th>
+                <th class="col-nombre">Grupo Nombre asignatura</th>
+                <th class="col-docente">Docente</th>
+                <th class="col-cred">Créd.</th>
+                <th class="col-nota">Not. Def.</th>
+                <th class="col-aula">Aula</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-nivel">1</td>
+                <td class="col-asig">4614</td>
+                <td class="col-nombre">PSI2-1 Lógica</td>
+                <td class="col-docente">YEPEZ BERNAL EDWARD</td>
+                <td class="col-cred">2</td>
+                <td class="col-nota">4.94</td>
+                <td class="col-aula">B104-SL01</td>
+            </tr>
+            <tr>
+                <td class="col-nivel">2</td>
+                <td class="col-asig">4965</td>
+                <td class="col-nombre">CCOMPCálculo Diferencial e Integral I</td>
+                <td class="col-docente">NINA ORTIZ DUGAN PAUL</td>
+                <td class="col-cred">5</td>
+                <td class="col-nota">5.27</td>
+                <td class="col-aula">B04-SL01</td>
+            </tr>
+            <tr>
+                <td class="col-nivel">2</td>
+                <td class="col-asig">4966</td>
+                <td class="col-nombre">CCOMPHistoria de Occidente</td>
+                <td class="col-docente">PRESBITERO RODRIGUEZ GONZALO</td>
+                <td class="col-cred">4</td>
+                <td class="col-nota">15.39</td>
+                <td class="col-aula">AV-PREGR2</td>
+            </tr>
+            <tr>
+                <td class="col-nivel">2</td>
+                <td class="col-asig">946</td>
+                <td class="col-nombre">CCOMPEstructuras Discretas</td>
+                <td class="col-docente">DIAZ BASURCO LUIS FERNANDO</td>
+                <td class="col-cred">6</td>
+                <td class="col-nota">11.62</td>
+                <td class="col-aula">N310-SL01</td>
+            </tr>
+            <tr>
+                <td class="col-nivel">3</td>
+                <td class="col-asig">2419</td>
+                <td class="col-nombre">ADM5-1Análisis de la Realidad Peruana</td>
+                <td class="col-docente">MANRIQUE LINARES EITHEL ADOLFO</td>
+                <td class="col-cred">3</td>
+                <td class="col-nota">14.39</td>
+                <td class="col-aula">N403-SL01</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

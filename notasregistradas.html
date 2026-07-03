@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Notas Registradas (Subnotas) - UCSP</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 20px;
+            background-color: #ffffff;
+        }
+
+        /* --- Cabecera Principal --- */
+        .header-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-box {
+            width: 150px;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: auto;
+        }
+
+        .title-box {
+            flex-grow: 1;
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .title-box h1 {
+            font-size: 14px;
+            margin: 0 0 15px 0;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        .title-box h2 {
+            font-size: 12px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .date-box {
+            text-align: center;
+            font-size: 11px;
+            position: absolute;
+            right: 25%;
+            top: 15px;
+        }
+
+        /* --- Información del Estudiante --- */
+        .info-table {
+            width: 100%;
+            margin-bottom: 25px;
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .info-table td.label {
+            font-weight: bold;
+            width: 90px;
+        }
+
+        .info-table td.value {
+            width: 300px;
+        }
+
+        .info-table td.right-code {
+            text-align: right;
+            padding-right: 150px;
+        }
+
+        /* --- Tabla de Calificaciones --- */
+        .grid-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .grid-table th {
+            border: 1px solid #000;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 4px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .grid-table td {
+            border: 1px solid #000;
+            padding: 0;
+            vertical-align: middle;
+            font-size: 11px;
+        }
+
+        /* Alineaciones internas de la tabla */
+        .text-center { text-align: center; }
+        .text-left { padding-left: 5px; text-align: left; }
+        .text-right { padding-right: 5px; text-align: right; }
+
+        /* Subtabla interna para los tipos de nota */
+        .sub-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sub-table td {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 3px 5px;
+        }
+
+        .sub-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .indent-1 { padding-left: 5px !important; }
+        .indent-2 { padding-left: 15px !important; }
+
+        /* --- Nota de pie de página (Alerta) --- */
+        .footer-note {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 11px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="logo-box">
+            <img src="logocolor.jpg" alt="Universidad Católica San Pablo">
+        </div>
+        <div class="title-box">
+            <h1>UNIVERSIDAD CATOLICA SAN PABLO</h1>
+            <h2>Notas registradas (Subnotas)</h2>
+        </div>
+        <div class="date-box">
+            
+            <span style="font-size: 10px;">NOTR29_GWT</span>
+        </div>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td class="label">Programa:</td>
+            <td class="value">10 CIENCIA DE LA COMPUTACIÓN</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="label">Pensum:</td>
+            <td class="value">301</td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td class="label">Estudiante:</td>
+            <td class="value">76203309 PUMA PFOCCO LUCIEL SHAYLOR</td>
+            <td class="right-code">261-10-<br>72370</td>
+        </tr>
+    </table>
+
+    <table class="grid-table">
+        <thead>
+            <tr>
+                <th style="width: 8%;">COD. ASIGNATURA</th>
+                <th style="width: 25%;">ASIGNATURA</th>
+                <th style="width: 8%;">GRUPO</th>
+                <th style="width: 35%;">NOMBRE DE LA NOTA</th>
+                <th style="width: 8%;">NOTA</th>
+                <th style="width: 5%;">FALLAS</th>
+                <th style="width: 6%;">DEF</th>
+                <th style="width: 5%;">TOT<br>FALL</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td class="text-center">2419</td>
+                <td class="text-left">Análisis de la Realidad Peruana</td>
+                <td class="text-center">ADM5-1</td>
+                <td>
+                    <table class="sub-table">
+                        <tr><td class="indent-1">(40%)Permanente</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 1</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 2</td></tr>
+                        <tr><td class="indent-1">(30%)Parcial</td></tr>
+                        <tr><td class="indent-1">(30%)Final</td></tr>
+                    </table>
+                </td>
+                <td>
+                    <table class="sub-table text-right">
+                        <tr><td>13.33</td></tr>
+                        <tr><td>15.33</td></tr>
+                        <tr><td>11.33</td></tr>
+                        <tr><td>14.2</td></tr>
+                        <tr><td>16</td></tr>
+                    </table>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center" style="font-weight: bold;">14.39</td>
+                <td class="text-center">0</td>
+            </tr>
+
+            <tr>
+                <td class="text-center">4614</td>
+                <td class="text-left">Lógica</td>
+                <td class="text-center">PSI2-1</td>
+                <td>
+                    <table class="sub-table">
+                        <tr><td class="indent-1">(40%)Permanente</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 1</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 2</td></tr>
+                        <tr><td class="indent-1">(30%)Parcial</td></tr>
+                        <tr><td class="indent-1">(30%)Final</td></tr>
+                    </table>
+                </td>
+                <td>
+                    <table class="sub-table text-right">
+                        <tr><td>14</td></tr>
+                        <tr><td>13</td></tr>
+                        <tr><td>15</td></tr>
+                        <tr><td>11.5</td></tr>
+                        <tr><td>17</td></tr>
+                    </table>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center" style="font-weight: bold;">14.15</td>
+                <td class="text-center">0</td>
+            </tr>
+
+            <tr>
+                <td class="text-center">4965</td>
+                <td class="text-left">Cálculo Diferencial e Integral I</td>
+                <td class="text-center">CCOMP2-2</td>
+                <td>
+                    <table class="sub-table">
+                        <tr><td class="indent-1">(40%)Permanente</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 1</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 2</td></tr>
+                        <tr><td class="indent-1">(30%)Parcial</td></tr>
+                        <tr><td class="indent-1">(30%)Final</td></tr>
+                    </table>
+                </td>
+                <td>
+                    <table class="sub-table text-right">
+                        <tr><td>9.5</td></tr>
+                        <tr><td>11</td></tr>
+                        <tr><td>8</td></tr>
+                        <tr><td>7</td></tr>
+                        <tr><td>15</td></tr>
+                    </table>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center" style="font-weight: bold;">10.4</td>
+                <td class="text-center">1</td>
+            </tr>
+
+            <tr>
+                <td class="text-center">4966</td>
+                <td class="text-left">Historia de la Cultura</td>
+                <td class="text-center">CCOMP8-1</td>
+                <td>
+                    <table class="sub-table">
+                        <tr><td class="indent-1">(40%)Permanente</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 1</td></tr>
+                        <tr><td class="indent-2">(50%)Permanente 2</td></tr>
+                        <tr><td class="indent-1">(30%)Parcial</td></tr>
+                        <tr><td class="indent-1">(30%)Final</td></tr>
+                    </table>
+                </td>
+                <td>
+                    <table class="sub-table text-right">
+                        <tr><td>12.75</td></tr>
+                        <tr><td>12.5</td></tr>
+                        <tr><td>13</td></tr>
+                        <tr><td>15.33</td></tr>
+                        <tr><td>19</td></tr>
+                    </table>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center" style="font-weight: bold;">15.39</td>
+                <td class="text-center">2</td>
+            </tr>
+
+            <tr>
+                <td class="text-center">946</td>
+                <td class="text-left">Estructuras Discretas</td>
+                <td class="text-center">CCOMP2-2</td>
+                <td>
+                    <table class="sub-table">
+                        <tr><td class="indent-1">(50%)Permanente</td></tr>
+                        <tr><td class="indent-2">(40%)Permanente 1</td></tr>
+                        <tr><td class="indent-2">(60%)Permanente 2</td></tr>
+                        <tr><td class="indent-1">(20%)Parcial</td></tr>
+                        <tr><td class="indent-1">(30%)Final</td></tr>
+                    </table>
+                </td>
+                <td>
+                    <table class="sub-table text-right">
+                        <tr><td>14.90</td></tr>
+                        <tr><td>13.5</td></tr>
+                        <tr><td>17</td></tr>
+                        <tr><td>13.5</td></tr>
+                        <tr><td>16</td></tr>
+                    </table>
+                </td>
+                <td class="text-center"></td>
+                <td class="text-center" style="font-weight: bold;">15.30</td>
+                <td class="text-center">2</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <div class="footer-note">
+        NOTA: LA INFORMACIÓN PRESENTADA EN ESTA PÁGINA SOLO ES DE CONSULTA Y NO SE CONSIDERA UN DOCUMENTO OFICIAL
+    </div>
+
+</body>
+</html>

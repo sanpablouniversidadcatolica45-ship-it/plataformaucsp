@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Académica</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        /* Efecto Hover y Selección para la tabla de estudiantes///////////////////////////////////////////////////////////////////////////////// */
+        .tabla-estudiantes tbody tr:hover {
+            background-color: #fff9c4 !important; /* Amarillo claro al pasar el mouse */
+            cursor: pointer;
+        }
+        
+        .tabla-estudiantes tbody tr.seleccionada {
+            background-color: #ffe082 !important; /* Amarillo de selección fija */
+        }
+
+        body {
+            background-color: #f4f6f9;
+            font-size: 13px;
+        }
+
+        /* --- BARRA SUPERIOR --- */
+        .navbar {
+            background-color: #0d47a1;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 15px;
+            height: 50px;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .navbar-right select {
+            padding: 2px 5px;
+            font-size: 12px;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .main-container {
+            display: flex;
+            height: calc(100vh - 50px);
+        }
+
+        /* --- PANEL LATERAL IZQUIERDO --- */
+        .sidebar {
+            width: 260px;
+            background-color: #ffffff;
+            border-right: 1px solid #dcdcdc;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            flex-shrink: 0;
+        }
+
+        /* Perfil de Usuario */
+        .user-profile {
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Buscador del menú */
+        .menu-search {
+            padding: 8px 10px;
+        }
+
+        .menu-search input {
+            width: 100%;
+            background-color: #fffde7; /* Color amarillento de la foto */
+            border: 1px solid #ddd;
+            padding: 4px 2px;
+            font-size: 12px;
+        }
+
+        /* Contenedor con Scroll para las opciones de arriba */
+        .menu-scroll-container {
+            overflow-y: scroll;
+            height: 220px; /* Ajusta la altura para obligar a que ruede un poco */
+            border-bottom: 1px solid #ffffff;
+            background-color: #ffffff !important;
+        }
+
+        /* Estilo de scroll idéntico al original (más delgado y plano) */
+        .menu-scroll-container::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-left: 1px solid #dcdcdc;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-thumb {
+            background: #adadad;
+            border-radius: 4px;
+            border: 1px solid #f1f1f1;
+        }
+
+        .menu-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #8c8c8c;
+        }
+
+        /* Contenedor Fijo para Favoritos (Sin scroll general) */
+        .favoritos-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        
+        /* Estilo base para los títulos de sección (Procesos de arriba) */
+        .menu-section-title {
+            font-size: 13px !important;
+            font-weight: bold !important;
+            color: #1a569a !important; /* El color azul original */
+            padding: 6px 10px !important;
+            text-align: left !important;
+            background-color: #f4f4f4 !important; /* Fondo gris claro suave */
+            border-top: 1px solid #dcdcdc !important; /* Línea divisoria superior */
+            border-bottom: 1px solid #dcdcdc !important; /* Línea divisoria inferior */
+            margin-top: 0px !important;
+            margin-bottom: 0px !important;
+            display: block !important;
+        }
+
+        /* Variante exclusiva para el título de Favoritos (Línea azul abajo, sin fondo gris) */
+        .favoritos-container .menu-section-title {
+            background-color: transparent !important;
+            border-top: none !important;
+            border-bottom: 1.5px solid #1a569a !important; /* Solo la línea azul abajo */
+            padding-left: 10px !important;
+            padding-top: 8px !important;
+            padding-bottom: 4px !important;
+            margin-bottom: 5px !important;
+        }
+
+        /* Opciones del Menú (Cajones) */
+        .menu-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eef2f5;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #333;
+            font-size: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        /* 2. EFECTO HOVER: Se vuelve amarillo al pasar el cursor */
+        .menu-item:hover {
+            background-color: #fff59d !important; 
+        }
+
+        /* Estado activo seleccionado */
+        .menu-item.active {
+            background-color: #fff59d;
+            font-weight: bold;
+        }
+
+        .menu-item-icon {
+            width: 16px;
+            height: 14px;
+            border: 1px solid #03a9f4;
+            display: inline-block;
+            position: relative;
+        }
+        .menu-item-icon::before {
+            content: '≡';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            color: #03a9f4;
+            font-size: 10px;
+        }
+
+        /* --- ÁREA DE CONTENIDO (DERECHA) --- */
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+
+        /* Pestañas (Tabs) */
+        .tabs-bar {
+            background-color: #f1f1f1;
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            padding-top: 5px;
+            padding-left: 5px;
+            gap: 4px;
+        }
+
+        .tab {
+            background-color: #e0e0e0;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .tab.active {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            margin-bottom: -1px;
+            z-index: 2;
+        }
+
+        .tab-close {
+            color: #999;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .tab-close:hover {
+            color: #c0392b;
+        }
+
+        /* Vistas de contenido */
+        .view-panel {
+            display: none;
+            padding: 20px;
+            flex-grow: 1;
+            overflow: auto;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        /* Vista de Inicio (Imagen) */
+        .home-image-placeholder {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        /* --- SECCIÓN NOTAS REGISTRADAS (SUBNOTAS) --- */
+        .table-toolbar {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-tool {
+            padding: 4px 10px;
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+
+        .btn-tool:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Tabla de Subnotas */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .data-table th {
+            background-color: #fffde7; /* Fondo amarillento filtros */
+            border: 1px solid #dcdcdc;
+            padding: 6px;
+            text-align: left;
+            font-weight: normal;
+        }
+
+        .data-table th input {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 2px;
+            margin-top: 4px;
+        }
+
+        .data-table td {
+            border: 1px solid #dcdcdc;
+            padding: 8px 6px;
+            color: #333;
+        }
+
+        .read-only-tag {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="navbar-left">
+            <img src="sgalog.jpg" alt="Logo" style="height: 24px; vertical-align: middle; margin-right: 8px;">
+            <span class="navbar-title">Sistema de Gestión Académica</span>
+        </div>
+        <div class="navbar-right">
+            <span>Institución: <b>UNIVERSIDAD CATOLICA SAN PABLO</b></span>
+            <span>Acceso: <b>Estudiante</b></span>
+            <span>Idioma: 
+                <select>
+                    <option>Español (Perú)</option>
+                </select>
+            </span>
+            <span style="cursor:pointer;"></span>
+            <span style="cursor:pointer; color:#ffffff;"> </span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="sidebar">
+            
+            <div class="user-profile" style="text-align: center; padding: 10px; border-bottom: 1px solid #eee;">
+                <img src="avatarsga.jpg" alt="Perfil Usuario" style="width: 100%; max-width: 240px; display: block; margin: 0 auto;">
+            </div>
+            
+            <div class="menu-search">
+                <input type="text" placeholder="Buscar opción...">
+            </div>
+
+            <div class="menu-scroll-container">
+                
+                <div class="menu-section-title">Proceso Matrícula Académica</div>
+                
+                <div class="menu-item" onclick="window.open('reporte.html', '_blank')">
+                    <span class="menu-item-icon"></span> Horario del estudiante
+                </div>
+                <div class="menu-item" onclick="window.open('horariodos.html', '_blank')">
+                    <span class="menu-item-icon"></span> Horario del estudiante (pregrado)
+                </div>
+               <div class="menu-item" onclick="window.open('evaluaciones.html', '_blank')">
+                    <span class="menu-item-icon"></span> Programación de evaluaciones
+                </div>
+               
+
+                <div class="menu-section-title">Proceso Notas</div>
+                
+                <div class="menu-item" onclick="window.open('notas.html', '_blank')">
+                    <span class="menu-item-icon"></span> Notas registradas
+                </div>
+                <div class="menu-item" onclick="window.open('notasregistradas.html', '_blank')">
+                    <span class="menu-item-icon"></span> Notas registradas (Subnotas)
+                </div>
+                
+                 <div class="menu-item" onclick="window.open('asignaturas.html', '_blank')">
+                    <span class="menu-item-icon"></span> Asignaturas matriculadas
+                </div>
+                
+                
+                <div class="menu-section-title">Evaluación Docente</div>
+                <div class="menu-item">
+                    <span class="menu-item-icon"></span> evaluación docente
+                </div>
+            </div>
+
+            <div class="favoritos-container">
+                <div class="menu-search" style="padding-top: 5px; padding-bottom: 5px;">
+                    <input type="text" placeholder="" style="background-color: #fffde7;">
+                </div>
+
+                <div class="menu-section-title">Favoritos</div>
+
+                <div class="menu-item" onclick="window.open('notasregistradas.html', '_blank')">
+                    <span class="menu-item-icon"></span> Notas registradas (Subnotas)
+                </div>
+                <div class="menu-item" onclick="window.open('reporte.html', '_blank')">
+                    <span class="menu-item-icon"></span> Horario del estudiante
+                </div>
+                <div class="menu-item" onclick="window.open('evaluaciones.html', '_blank')">
+                    <span class="menu-item-icon"></span> Programación de evaluaciones
+                </div>
+            </div>
+
+        </div>
+
+        <div class="content-area">
+            
+            <div class="tabs-bar" id="tabs-container">
+                <div class="tab active" id="tab-inicio" onclick="cambiarVista('inicio')">
+                    Inicio
+                </div>
+                </div>
+
+            <div id="view-inicio" class="view-panel active">
+                <img src="fondosga.jpg" alt="Fondo SGA" style="width: 100%; max-width: 850px; display: block; margin: 0 auto; border: 1px solid #ddd;">
+            </div>
+
+            <div id="view-horario" class="view-panel" style="background-color: #ffffff; padding: 15px; font-family: sans-serif;">
+                <div style="font-size: 13px; color: #555; margin-bottom: 5px; border-bottom: 1px solid #ccc; padding-bottom: 3px;">Estudiantes</div>
+                
+                <div style="margin-bottom: 10px;">
+                    <button style="background: #f5f5f5; border: 1px solid #ccc; padding: 4px 10px; font-size: 12px; color: #888; cursor: not-allowed; margin-right: 5px;">📷 Generar HTML</button>
+                    <button style="background: #f5f5f5; border: 1px solid #ccc; padding: 4px 10px; font-size: 12px; color: #888; cursor: not-allowed;">📄 Generar PDF</button>
+                </div>
+
+                <div style="overflow-x: auto; border: 1px solid #d3d3d3;">
+                    <table class="tabla-estudiantes" style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; min-width: 900px;">
+                        <thead>
+                            <tr style="background-color: #fffde7;">
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px;"><input type="text" disabled style="width: 90%; background: transparent; border: none;"></th>
+                                <th style="border: 1px solid #d3d3d3; padding: 4px; text-align: center; color: #1a569a; font-weight: bold;">🔍</th>
+                            </tr>
+                            <tr style="background-color: #f4f4f4; color: #333; font-weight: bold; border-bottom: 2px solid #ccc;">
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;">Periodo</th>
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;">Headquarter Code</th>
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;">Código Programa</th>
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;">Código Pensum</th>
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;">Identificación</th>
+                                <th style="border: 1px solid #d3d3d3; padding: 6px;" colspan="2">Nombre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onclick="abrirReporteHorario(this)" style="background-color: #ffffff; transition: background 0.2s;">
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111;">20261</td>
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111;">1</td>
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111;">10</td>
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111;">301</td>
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111; font-weight: bold;">76203309</td>
+                                <td style="border: 1px solid #d3d3d3; padding: 8px; color: #111; font-weight: bold;" colspan="2">PUMA PFOCCO LUCIEL SHAYLOR</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="margin-top: 15px; background-color: #f9f9f9; padding: 6px; font-size: 12px; display: flex; justify-content: space-between; border: 1px solid #d3d3d3;">
+                    <div><strong>1 a 1 de 1</strong> <span style="margin-left: 20px; color: #666;">en 0 seg.</span></div>
+                    <div>
+                        <label style="margin-right: 10px;">Filtro : <select disabled style="font-size: 11px;"><option>Contiene</option></select></label>
+                        <label>Preferencias : <input type="text" disabled style="width: 80px; background: #fff; border: 1px solid #ccc;"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-subnotas" class="view-panel">
+                </div>
+                
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horario del Estudiante - UCSP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 20px;
+            background-color: #fff;
+        }
+        
+        /* Contenedor principal que emula la página con su scroll */
+        .page-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px;
+            position: relative;
+        }
+
+        /* Encabezado Principal */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .header-table td {
+            border: none;
+            padding: 2px;
+            vertical-align: top;
+        }
+        .logo-container {
+            width: 150px;
+        }
+        .logo-container img {
+            width: 120px;
+            height: auto;
+        }
+        .title-container {
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .meta-container {
+            text-align: right;
+            font-size: 9px;
+            line-height: 1.2;
+        }
+
+        /* Bloque de Información del Estudiante */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+            margin-bottom: 20px;
+            font-size: 11px;
+        }
+        .info-item {
+            display: flex;
+        }
+        .info-label {
+            font-weight: bold;
+            width: 110px;
+            flex-shrink: 0;
+        }
+        .info-value {
+            text-transform: uppercase;
+        }
+
+        /* Tablas de Datos y Horarios */
+        .section-title {
+            text-align: center;
+            font-weight: bold;
+            background-color: #f5f5f5;
+            padding: 6px;
+            border: 1px solid #000;
+            border-bottom: none;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        table.data-table th, table.data-table td {
+            border: 1px solid #000;
+            padding: 5px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        table.data-table th {
+            font-weight: bold;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        /* Estilos específicos para la tabla de horarios */
+        .schedule-table th {
+            background-color: #fff;
+        }
+        .schedule-table td {
+            height: 35px;
+            font-size: 10px;
+            padding: 4px;
+            vertical-align: top;
+        }
+        .time-cell {
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: middle !important;
+            font-size: 11px;
+        }
+        .course-box {
+            font-weight: normal;
+        }
+        .course-name {
+            font-weight: bold;
+        }
+        .course-details {
+            font-size: 9px;
+            color: #333;
+            margin-top: 2px;
+        }
+
+        .total-credits {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        /* Separador de páginas simulado */
+        .page-break-sim {
+            margin: 40px 0;
+            border-bottom: 1px dashed #ccc;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-container">
+
+    <table class="header-table">
+        <tr>
+            <td class="logo-container">
+                <img src="logocolor.jpg" alt="Universidad Católica San Pablo">
+            </td>
+            <td class="title-container">
+                UNIVERSIDAD CATÓLICA SAN PABLO<br>
+                HORARIO DEL ESTUDIANTE (PREGRADO)
+            </td>
+            <td class="meta-container">
+                76203309<br>
+                PACR72_GWT<br>
+                <br>
+                Pág. 1 de 3
+            </td>
+        </tr>
+    </table>
+
+    <div class="info-grid">
+        <div class="info-item"><span class="info-label">Periodo:</span><span class="info-value">20261</span></div>
+        <div class="info-item"><span class="info-label">Nivel actual:</span><span class="info-value">1</span></div>
+        <div class="info-item"><span class="info-label">Dependencia:</span><span class="info-value">Departamento de Computación</span></div>
+        <div class="info-item"><span class="info-label">Código:</span><span class="info-value">261-10-72370</span></div>
+        <div class="info-item"><span class="info-label">Estudiante:</span><span class="info-value">76203309 PUMA PFOCCO LUCIEL SHAYLOR</span></div>
+        <div class="info-item"></div>
+        <div class="info-item"><span class="info-label">Programa:</span><span class="info-value">CIENCIA DE LA COMPUTACIÓN</span></div>
+        <div class="info-item"><span class="info-label">Pensum:</span><span class="info-value">Ciencia de la Computación 2026</span></div>
+    </div>
+
+    <div class="section-title">Detalle de los cursos:</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Curso</th>
+                <th>Nivel</th>
+                <th>Créditos</th>
+                <th>Tipo</th>
+                <th>Grupo</th>
+                <th>Sub Grupo</th>
+                <th>Tipo de sesión</th>
+                <th>Fec. ini del curso</th>
+                <th>Fec. fin del curso</th>
+                <th>Docente</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td rowspan="2" class="text-center">2419</td>
+                <td rowspan="2">Análisis de la Realidad Peruana</td>
+                <td rowspan="2" class="text-center">3</td>
+                <td rowspan="2" class="text-center">3</td>
+                <td rowspan="2" class="text-center">O</td>
+                <td rowspan="2" class="text-center">ADM5-1</td>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">07/05/2026</td>
+                <td class="text-center">07/05/2026</td>
+                <td>MANRIQUE LINARES EITHEL ADOLFO (Principal)</td>
+                <td rowspan="2"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">12/03/2026</td>
+                <td class="text-center">03/07/2026</td>
+                <td>CAPACOILA VALENCIA JULIO ALFREDO (Asistente de Cátedra)</td>
+            </tr>
+            <tr>
+                <td class="text-center">4965</td>
+                <td>Cálculo Diferencial e Integral I</td>
+                <td class="text-center">2</td>
+                <td class="text-center">5</td>
+                <td class="text-center">O</td>
+                <td class="text-center">CCOMP2-2</td>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">09/03/2026</td>
+                <td class="text-center">07/05/2026</td>
+                <td>NINA ORTIZ DUGAN PAUL (Principal)</td>
+                <td class="text-center"><a href="#"></a></td>
+            </tr>
+            <tr>
+                <td rowspan="2" class="text-center">4966</td>
+                <td rowspan="2">Historia de Occidente</td>
+                <td rowspan="2" class="text-center">2</td>
+                <td rowspan="2" class="text-center">4</td>
+                <td rowspan="2" class="text-center">O</td>
+                <td rowspan="2" class="text-center">CCOMP8-1</td>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">12/03/2026</td>
+                <td class="text-center">02/07/2026</td>
+                <td>ALVIS CUTI JOSE ALBERTO (Asistente de Cátedra)</td>
+                <td rowspan="2"></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">07/05/2026</td>
+                <td class="text-center">07/05/2026</td>
+                <td>PRESBITERO RODRIGUEZ GONZALO JOSE PEDRO (Principal)</td>
+            </tr>
+            <tr>
+                <td class="text-center">946</td>
+                <td>Estructuras Discretas</td>
+                <td class="text-center">2</td>
+                <td class="text-center">6</td>
+                <td class="text-center">O</td>
+                <td class="text-center">CCOMP2-2</td>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">09/03/2026</td>
+                <td class="text-center">04/07/2026</td>
+                <td>DIAZ BASURCO LUIS FERNANDO (Principal)</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td rowspan="2" class="text-center">4614</td>
+                <td rowspan="2">Lógica</td>
+                <td rowspan="2" class="text-center">1</td>
+                <td rowspan="2" class="text-center">2</td>
+                <td rowspan="2" class="text-center">O</td>
+                <td rowspan="2" class="text-center">PSI2-1</td>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">09/05/2026</td>
+                <td class="text-center">09/05/2026</td>
+                <td>YEPEZ BERNAL EDWARD (Principal)</td>
+                <td rowspan="2" class="text-center"><a href="#"></a></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Presencial</td>
+                <td class="text-center">14/03/2026</td>
+                <td class="text-center">04/07/2026</td>
+                <td>OVIEDO VERA GINETTE GLADYS (Asistente de Cátedra)</td>
+            </tr>
+            <tr>
+                <td colspan="10" class="total-credits">Total créditos:</td>
+                <td colspan="2" class="text-center" style="font-weight: bold;">20</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break-sim"></div>
+
+    <table class="header-table">
+        <tr>
+            <td class="logo-container">
+                <img src="logocolor.jpg" alt="Universidad Católica San Pablo">
+            </td>
+            <td class="title-container">
+                UNIVERSIDAD CATÓLICA SAN PABLO<br>
+                HORARIO DEL ESTUDIANTE (PREGRADO)
+            </td>
+            <td class="meta-container">
+                76203309<br>
+                PACR72_GWT<br>
+                <br>
+                Pág. 2 de 3
+            </td>
+        </tr>
+    </table>
+
+    <table class="data-table schedule-table">
+        <thead>
+            <tr>
+                <th style="width: 7%;">Hora Inicio</th>
+                <th style="width: 7%;">Hora Fin</th>
+                <th style="width: 12%;">Lunes</th>
+                <th style="width: 12%;">Martes</th>
+                <th style="width: 12%;">Miércoles</th>
+                <th style="width: 12%;">Jueves</th>
+                <th style="width: 12%;">Viernes</th>
+                <th style="width: 12%;">Sábado</th>
+                <th style="width: 12%;">Domingo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="time-cell">7:00 am</td>
+                <td class="time-cell">7:45 am</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Lógica</div>grupo PSI2-1<br>B104</div></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">7:45 am</td>
+                <td class="time-cell">8:30 am</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Lógica</div>grupo PSI2-1<br>B104</div></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">8:30 am</td>
+                <td class="time-cell">9:15 am</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Lógica</div>grupo PSI2-1<br>B104</div></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">9:15 am</td>
+                <td class="time-cell">10:00 am</td>
+                <td></td><td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N204</div></td>
+                <td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">10:00 am</td>
+                <td class="time-cell">10:45 am</td>
+                <td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Análisis de la Realidad Peruana</div>grupo ADM5-1<br>N403</div></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N204</div></td>
+                <td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">10:45 am</td>
+                <td class="time-cell">11:30 am</td>
+                <td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Análisis de la Realidad Peruana</div>grupo ADM5-1<br>N403</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">11:30 am</td>
+                <td class="time-cell">12:15 pm</td>
+                <td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td><div class="course-box"><div class="course-name">Análisis de la Realidad Peruana</div>grupo ADM5-1<br>B107</div></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">12:15 pm</td>
+                <td class="time-cell">1:00 pm</td>
+                <td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td><div class="course-box"><div class="course-name">Análisis de la Realidad Peruana</div>grupo ADM5-1<br>B107</div></td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">3:15 pm</td>
+                <td class="time-cell">4:00 pm</td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B105</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B104</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">4:00 pm</td>
+                <td class="time-cell">4:45 pm</td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B105</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B104</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">4:45 pm</td>
+                <td class="time-cell">5:30 pm</td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B105</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B104</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">5:30 pm</td>
+                <td class="time-cell">6:15 pm</td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td></td>
+                <td><div class="course-box"><div class="course-name">Cálculo Diferencial e Integral I</div>grupo CCOMP2-2<br>B04</div></td>
+                <td></td><td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">6:15 pm</td>
+                <td class="time-cell">7:00 pm</td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Historia de Occidente</div>grupo CCOMP8-1<br>N102</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">7:00 pm</td>
+                <td class="time-cell">7:45 pm</td>
+                <td><div class="course-box"><div class="course-name">Estructuras Discretas</div>grupo CCOMP2-2<br>N310</div></td>
+                <td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Historia de Occidente</div>grupo CCOMP8-1<br>N102</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+            <tr>
+                <td class="time-cell">7:45 pm</td>
+                <td class="time-cell">8:30 pm</td>
+                <td></td><td></td><td></td>
+                <td><div class="course-box"><div class="course-name">Historia de Occidente</div>grupo CCOMP8-1<br>N102</div></td>
+                <td></td><td></td><td></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

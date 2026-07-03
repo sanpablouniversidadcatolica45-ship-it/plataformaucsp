@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas Registradas - UCSP</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 20px;
+            background-color: #fff;
+        }
+
+        /* Encabezado Principal */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+        }
+
+        .logo-section {
+            width: 150px;
+        }
+
+        .logo-section img {
+            width: 100%;
+            height: auto;
+        }
+
+        .center-section {
+            text-align: center;
+            flex-grow: 1;
+            margin-top: 10px;
+        }
+
+        .center-section h1 {
+            font-size: 12px;
+            font-weight: normal;
+            margin: 0 0 25px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .center-section .title-report {
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .right-section {
+            text-align: right;
+            font-size: 11px;
+            line-height: 1.2;
+            margin-top: 10px;
+        }
+
+        /* Información del Estudiante y Periodo */
+        .info-container {
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 2px;
+        }
+
+        .info-label {
+            width: 80px;
+        }
+
+        .info-value {
+            font-weight: normal;
+        }
+
+        .student-row {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .student-id-name {
+            display: flex;
+        }
+
+        .student-id {
+            width: 80px;
+        }
+
+        .student-code-right {
+            text-align: right;
+            padding-right: 150px;
+        }
+
+        /* Estilos de la Tabla de Notas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-bottom: 40px;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            border: 1px solid #ccc;
+            font-weight: normal;
+            padding: 4px 5px;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        td {
+            border: 1px solid #ccc;
+            padding: 5px;
+            vertical-align: middle;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .subject-link {
+            color: #003366;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .group-link {
+            color: #003366;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Nota al pie en rojo */
+        .footer-note {
+            color: #ff0000;
+            font-size: 11px;
+            font-weight: normal;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="logo-section">
+            <img src="logocolor.jpg" alt="Universidad Católica San Pablo">
+        </div>
+        <div class="center-section">
+            <h1>UNIVERSIDAD CATOLICA SAN PABLO</h1>
+            <p class="title-report">Notas registradas</p>
+        </div>
+        <div class="right-section">
+            
+            <div style="margin-top: 15px; font-size: 10px;">NOTR62_GWT</div>
+        </div>
+    </div>
+
+    <div class="info-container">
+        <div class="info-row">
+            <span class="info-label">Programa:</span>
+            <span class="info-value">10 CIENCIA DE LA COMPUTACIÓN</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Pensum:</span>
+            <span class="info-value">301</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Periodo:</span>
+            <span class="info-value">20261 - 2026-01</span>
+        </div>
+        
+        <div class="student-row">
+            <div class="student-id-name">
+                <span class="student-id">Estudiante</span>
+                <span class="info-value"><strong>76203309</strong> PUMA PFOCCO LUCIEL SHAYLOR</span>
+            </div>
+            <div class="student-code-right">
+                261-10-<br>72370
+            </div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5px;">COD.</th>
+                <th style="width: 250px;">ASIGNATURA</th>
+                <th style="width: 60px;">GRUPO</th>
+                <th>Nota 1</th>
+                <th style="width: 30px;">Fall.</th>
+                <th>Nota 2</th>
+                <th style="width: 30px;">Fall.</th>
+                <th>Nota 3</th>
+                <th style="width: 30px;">Fall.</th>
+                <th>Nota 4</th>
+                <th style="width: 30px;">Fall.</th>
+                <th>Nota 5</th>
+                <th style="width: 30px;">Fall.</th>
+                <th style="width: 45px;">HAB.</th>
+                <th style="width: 45px;">DEF.</th>
+                <th style="width: 30px;">Tot. Fall.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-center"><span class="subject-link">2419</span></td>
+                <td class="text-left"><span class="subject-link">Análisis de la Realidad Peruana</span></td>
+                <td class="text-center"><span class="group-link">ADM5-1</span></td>
+                <td class="text-left">13.33 - (40%)</td>
+                <td></td>
+                <td class="text-left">15.33 - (50%)</td>
+                <td></td>
+                <td class="text-left">11.33 - (50%)</td>
+                <td></td>
+                <td class="text-left">14.20 - (30%)</td>
+                <td></td>
+                <td class="text-left">16.00 - (30%)</td>
+                <td></td>
+                <td></td>
+                <td class="text-right">14.39</td>
+                <td class="text-center">0</td>
+            </tr>
+            <tr>
+                <td class="text-center"><span class="subject-link">4614</span></td>
+                <td class="text-left"><span class="subject-link">Lógica</span></td>
+                <td class="text-center"><span class="group-link">PSI2-1</span></td>
+                <td class="text-left">14 - (40%)</td>
+                <td></td>
+                <td class="text-left">13 - (50%)</td>
+                <td></td>
+                <td class="text-left">15 - (50%)</td>
+                <td></td>
+                <td class="text-left">11.5 - (30%)</td>
+                <td></td>
+                <td class="text-left">17.00 - (30%)</td>
+                <td></td>
+                <td></td>
+                <td class="text-right">14.15</td>
+                <td class="text-center">0</td>
+            </tr>
+            <tr>
+                <td class="text-center"><span class="subject-link">4965</span></td>
+                <td class="text-left"><span class="subject-link">Cálculo Diferencial e Integral I</span></td>
+                <td class="text-center"><span class="group-link">CCOMP2-2</span></td>
+                <td class="text-left">9.5- (40%)</td>
+                <td></td>
+                <td class="text-left">11 - (50%)</td>
+                <td></td>
+                <td class="text-left">8 - (50%)</td>
+                <td></td>
+                <td class="text-left">7 - (30%)</td>
+                <td></td>
+                <td class="text-left">15 - (30%)</td>
+                <td></td>
+                <td></td>
+                <td class="text-right">10.4</td>
+                <td class="text-center">1</td>
+            </tr>
+            <tr>
+                <td class="text-center"><span class="subject-link">4966</span></td>
+                <td class="text-left"><span class="subject-link">Historia de la Cultura</span></td>
+                <td class="text-center"><span class="group-link">CCOMP8-1</span></td>
+                <td class="text-left">12.75 - (40%)</td>
+                <td></td>
+                <td class="text-left">12.50 - (50%)</td>
+                <td></td>
+                <td class="text-left">13.00 - (50%)</td>
+                <td></td>
+                <td class="text-left">15.33 - (30%)</td>
+                <td></td>
+                <td class="text-left">19.00 - (30%)</td>
+                <td></td>
+                <td></td>
+                <td class="text-right">15.39</td>
+                <td class="text-center">1</td>
+            </tr>
+            <tr>
+                <td class="text-center"><span class="subject-link">946</span></td>
+                <td class="text-left"><span class="subject-link">Estructuras Discretas</span></td>
+                <td class="text-center"><span class="group-link">CCOMP2-2</span></td>
+                <td class="text-left">14.9 - (50%)</td>
+                <td></td>
+                <td class="text-left">13.5 - (40%)</td>
+                <td></td>
+                <td class="text-left">17 - (60%)</td>
+                <td></td>
+                <td class="text-left">13.5 - (20%)</td>
+                <td></td>
+                <td class="text-left">16 - (30%)</td>
+                <td></td>
+                <td></td>
+                <td class="text-right">15.35</td>
+                <td class="text-center">2</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-note">
+        NOTA: LA INFORMACIÓN PRESENTADA EN ESTA PÁGINA SOLO ES DE CONSULTA Y NO SE CONSIDERA UN DOCUMENTO OFICIAL
+    </div>
+
+</body>
+</html>
