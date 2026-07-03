@@ -218,6 +218,43 @@
             color: #c4c7c5;
             text-decoration: none;
         }
+
+        /* Badge del correo que aparece a la izquierda */
+.usuario-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #5f6368;
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #e3e3e3;
+}
+.usuario-badge svg { fill: #c4c7c5; }
+
+/* El campo de contraseña con borde azul */
+.campo-password { border-color: #a8c7fa; }
+.campo-password label { color: #a8c7fa; }
+
+/* Checkbox para Mostrar Contraseña */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #e3e3e3;
+    user-select: none;
+}
+.checkbox-container input {
+    width: 18px;
+    height: 18px;
+    accent-color: #a8c7fa;
+    cursor: pointer;
+}
+
     </style>
 </head>
 <body>
@@ -229,34 +266,50 @@
     </div>
 
     <div class="contenido">
-        <div class="izquierda">
-            <h1>Elige una cuenta de ucsp.edu.pe</h1>
-            <p>Ir a <span class="rosa">Sistema de Gestión Académico (SGA)</span></p>
+    <div class="izquierda">
+        <h1 id="titulo">Inicia sesión</h1>
+        
+        <p id="subtitulo-correo">Ir a <span class="rosa">Sistema de Gestión Académico (SGA)</span></p>
+        
+        <div id="badge-usuario" class="usuario-badge" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+            <span>luciel.puma@ucsp.edu.pe</span>
         </div>
+    </div>
 
-        <div class="derecha">
+    <div class="derecha">
+        <div id="seccion-correo">
             <div id="campo" class="campo">
                 <label>Introduce tu correo electrónico</label>
                 <input id="correo" type="text" autocomplete="off">
                 <span class="dominio">@ucsp.edu.pe</span>
             </div>
-
-            <div id="mensajeError" class="error">
-                 No se ha podido encontrar tu cuenta de Google
-            </div>
-
+            <div id="mensajeError" class="error"> No se ha podido encontrar tu cuenta de Google</div>
             <a href="#" class="enlace-olvido">¿Has olvidado tu correo electrónico?</a>
-
-            <p class="texto-legal">
-                Antes de usar esta aplicación, puedes leer la <a href="#">Política de Privacidad</a> y los 
-                Términos del Servicio de Sistema de Gestión Académico (SGA).
-            </p>
-
-            <div class="acciones">
-                <a href="#" class="btn-crear">Crear cuenta</a>
-                <button class="btn-siguiente" onclick="validar()">Siguiente</button>
-            </div>
         </div>
+
+        <div id="seccion-password" style="display: none;">
+            <div id="campo-pass" class="campo campo-password">
+                <label>Introduce tu contraseña</label>
+                <input id="password" type="password" autocomplete="off" style="width: 100%;">
+            </div>
+            <div id="mensajeErrorPass" class="error"> Contraseña incorrecta. Vuelve a intentarlo.</div>
+            <label class="checkbox-container">
+                <input type="checkbox" id="check-mostrar" onclick="togglePassword()">
+                Mostrar contraseña
+            </label>
+        </div>
+
+        <p class="texto-legal">
+            Antes de usar esta aplicación, puedes leer la <a href="#">Política de Privacidad</a> y los Términos del Servicio de Sistema de Gestión Académico (SGA).
+        </p>
+
+        <div class="acciones">
+            <a href="#" class="btn-crear" id="btn-crear">Crear cuenta</a>
+            <button class="btn-siguiente" onclick="validar()">Siguiente</button>
+        </div>
+    </div>
+</div>
     </div>
 </div>
 
@@ -274,21 +327,55 @@
 </div>
 
 <script>
+let pasoActual = 1; // Controla si pide correo (1) o contraseña (2)
+
 function validar(){
-    let usuario = document.getElementById("correo").value.trim();
-    let campo = document.getElementById("campo");
-    let error = document.getElementById("mensajeError");
+    if (pasoActual === 1) {
+        let usuario = document.getElementById("correo").value.trim();
+        let campo = document.getElementById("campo");
+        let error = document.getElementById("mensajeError");
 
-    campo.classList.remove("errorInput");
-    error.style.display = "none";
+        campo.classList.remove("errorInput");
+        error.style.display = "none";
 
-    // Cambia aquí el usuario correcto si lo deseas
-    if(usuario === "luciel.puma"){
-        window.location.href = "sga.html";
-    } else {
-        campo.classList.add("errorInput");
-        error.style.display = "block";
+        if(usuario === "luciel.puma"){
+            // Cambia los textos e intercambia las vistas de forma dinámica
+            document.getElementById("titulo").innerText = "Te damos la bienvenida";
+            document.getElementById("subtitulo-correo").style.display = "none";
+            document.getElementById("btn-crear").style.display = "none"; 
+            document.getElementById("badge-usuario").style.display = "inline-flex";
+            
+            document.getElementById("seccion-correo").style.display = "none";
+            document.getElementById("seccion-password").style.display = "block";
+            
+            pasoActual = 2; // Siguiente clic validará la contraseña
+        } else {
+            campo.classList.add("errorInput");
+            error.style.display = "block";
+        }
+    } else if (pasoActual === 2) {
+        let pass = document.getElementById("password").value;
+        let campoPass = document.getElementById("campo-pass");
+        let errorPass = document.getElementById("mensajeErrorPass");
+
+        campoPass.classList.remove("errorInput");
+        errorPass.style.display = "none";
+
+        // Validación estricta con tu contraseña requerida
+        if (pass === "LUCIUCSP") {
+            window.location.href = "sga.html";
+        } else {
+            campoPass.classList.add("errorInput");
+            errorPass.style.display = "block";
+        }
     }
+}
+
+// Muestra u oculta los caracteres de la contraseña
+function togglePassword() {
+    let passInput = document.getElementById("password");
+    let check = document.getElementById("check-mostrar");
+    passInput.type = check.checked ? "text" : "password";
 }
 </script>
 
